@@ -1,0 +1,16 @@
+{
+	"name": "care-data-factory",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "0581be99-0cd0-4b8f-8223-725ecd6295e6",
+		"tenantId": "cba74438-244f-497c-8cf7-253877d268fb"
+	}
+}
