@@ -6,7 +6,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "pipeline1",
+					"referenceName": "Pipeline_Load_Care_Logs",
 					"type": "PipelineReference"
 				},
 				"parameters": {
