@@ -3,64 +3,6 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Copy Care Logs to SQL",
-				"type": "Copy",
-				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"source": {
-						"type": "DelimitedTextSource",
-						"storeSettings": {
-							"type": "AzureBlobFSReadSettings",
-							"recursive": true,
-							"enablePartitionDiscovery": false
-						},
-						"formatSettings": {
-							"type": "DelimitedTextReadSettings"
-						}
-					},
-					"sink": {
-						"type": "AzureSqlSink",
-						"writeBehavior": "insert",
-						"sqlWriterUseTableLock": false
-					},
-					"enableStaging": false,
-					"translator": {
-						"type": "TabularTranslator",
-						"typeConversion": true,
-						"typeConversionSettings": {
-							"allowDataTruncation": true,
-							"treatBooleanAsNumber": false
-						}
-					}
-				},
-				"inputs": [
-					{
-						"referenceName": "careprojectcsv",
-						"type": "DatasetReference",
-						"parameters": {
-							"fileName": {
-								"value": "@pipeline().parameters.fileName",
-								"type": "Expression"
-							}
-						}
-					}
-				],
-				"outputs": [
-					{
-						"referenceName": "AzureSqlTable",
-						"type": "DatasetReference"
-					}
-				]
-			},
-			{
 				"name": "Look_up_Loaded_Date",
 				"type": "Lookup",
 				"dependsOn": [],
@@ -191,7 +133,10 @@
 								"scripts": [
 									{
 										"type": "Query",
-										"text": "INSERT INTO staging.loaded_files (file_name, loaded_at)\nVALUES ('@{pipeline().parameters.fileName}', GETDATE());"
+										"text": {
+											"value": "INSERT INTO staging.loaded_files (file_name, loaded_at)\nVALUES ('@{pipeline().parameters.fileName}', GETDATE());",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
