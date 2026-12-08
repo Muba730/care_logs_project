@@ -1,0 +1,84 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "care-data-factory"
+		},
+		"careprojectstorage_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'careprojectstorage'"
+		},
+		"Carelogs_database_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "carelogs2027.database.windows.net"
+		},
+		"Carelogs_database_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "Care_Database"
+		},
+		"careprojectstorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://careprojectstorage.dfs.core.windows.net/"
+		},
+		"CSV_Trigger_properties_Pipeline_Load_Care_Logs_parameters_fileName": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"CSV_Trigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/97232a52-6e9f-484c-9d37-41dfb72c12d1/resourceGroups/RG_Care_Logs/providers/Microsoft.Storage/storageAccounts/careprojectstorage"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "care-data-factory_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"careprojectstorage_accountKey": {
+						"value": "[parameters('careprojectstorage_accountKey')]"
+					},
+					"Carelogs_database_properties_typeProperties_server": {
+						"value": "[parameters('Carelogs_database_properties_typeProperties_server')]"
+					},
+					"Carelogs_database_properties_typeProperties_database": {
+						"value": "[parameters('Carelogs_database_properties_typeProperties_database')]"
+					},
+					"careprojectstorage_properties_typeProperties_url": {
+						"value": "[parameters('careprojectstorage_properties_typeProperties_url')]"
+					},
+					"CSV_Trigger_properties_Pipeline_Load_Care_Logs_parameters_fileName": {
+						"value": "[parameters('CSV_Trigger_properties_Pipeline_Load_Care_Logs_parameters_fileName')]"
+					},
+					"CSV_Trigger_properties_typeProperties_scope": {
+						"value": "[parameters('CSV_Trigger_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}

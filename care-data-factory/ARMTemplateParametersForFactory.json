@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "care-data-factory"
+		},
+		"careprojectstorage_accountKey": {
+			"value": ""
+		},
+		"Carelogs_database_properties_typeProperties_server": {
+			"value": "carelogs2027.database.windows.net"
+		},
+		"Carelogs_database_properties_typeProperties_database": {
+			"value": "Care_Database"
+		},
+		"careprojectstorage_properties_typeProperties_url": {
+			"value": "https://careprojectstorage.dfs.core.windows.net/"
+		},
+		"CSV_Trigger_properties_Pipeline_Load_Care_Logs_parameters_fileName": {
+			"value": "@triggerBody().fileName"
+		},
+		"CSV_Trigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/97232a52-6e9f-484c-9d37-41dfb72c12d1/resourceGroups/RG_Care_Logs/providers/Microsoft.Storage/storageAccounts/careprojectstorage"
+		}
+	}
+}
