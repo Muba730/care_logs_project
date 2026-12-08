@@ -1,0 +1,14 @@
+{
+	"name": "Carelogs_database",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "carelogs2027.database.windows.net",
+			"database": "Care_Database",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SystemAssignedManagedIdentity"
+		}
+	}
+}

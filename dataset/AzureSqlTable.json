@@ -1,0 +1,97 @@
+{
+	"name": "AzureSqlTable",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Carelogs_database",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Home",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Home ID",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Resident",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Resident ID",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Category",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Item",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Title",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Deleted",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Time logged",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Logged by",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Witnessed by",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Edited by",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Edited at",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount 1",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount 2",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount one key",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount two key",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Bookmark",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "care_logs_raw"
+		}
+	}
+}
