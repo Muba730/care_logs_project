@@ -1,6 +1,25 @@
 {
-	"name": "pipeline1",
+	"name": "Pipeline_bronze_care_logs",
 	"properties": {
+		"parameters": {
+			"schema": {
+				"type": "string"
+			},
+			"care_home": {
+				"type": "string"
+			},
+			"cdc_col": {
+				"type": "string"
+			},
+			"from_date": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"current": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
