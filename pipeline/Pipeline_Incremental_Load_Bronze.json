@@ -344,6 +344,7 @@
 				}
 			}
 		],
+		"concurrency": 1,
 		"parameters": {
 			"schema": {
 				"type": "string",
