@@ -22,7 +22,7 @@ table 'Mood Daily'
 			)
 		formatString: 0
 		displayFolder: Reviews
-		lineageTag: ba4ce6b2-1445-4d45-9558-a3fe67edae17
+		lineageTag: 3c3e79fb-8072-5d7f-afeb-07c4b97f81cf
 
 	/// Resident-days flagged for mood or communication review (a day flagged for both counts once).
 	measure 'Days Flagged' =
@@ -42,7 +42,7 @@ table 'Mood Daily'
 			    COALESCE(COUNTROWS(DISTINCT(UNION(MoodDays, CommunicationDays))), 0)
 		formatString: 0
 		displayFolder: Reviews
-		lineageTag: ae2a75a9-2edc-46d1-b955-4dec8150e4e7
+		lineageTag: 05bafc93-8be8-5584-b9ed-81e7b04d4234
 
 	column date_key
 		dataType: int64

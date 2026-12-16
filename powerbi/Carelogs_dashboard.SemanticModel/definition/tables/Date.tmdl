@@ -6,12 +6,12 @@ table Date
 	/// Title for the Weekly overview page, from the week slicer.
 	measure 'Week Title' = "Week of " & FORMAT(MIN('Date'[week_start_date]), "d mmmm yyyy")
 		displayFolder: Titles
-		lineageTag: 911dcbe8-effe-41f1-963f-abb96a028cad
+		lineageTag: 03cb40aa-816e-5927-9f3e-8d93deb778f9
 
 	/// Title for the Medication and incidents page.
 	measure 'Care Title' = FORMAT([Refused Doses], "0") & " refused doses and " & FORMAT([Incident Count], "0") & " incidents"
 		displayFolder: Titles
-		lineageTag: eb1ac6c4-9368-4874-ab36-732fd5959840
+		lineageTag: c743b0f6-e3ff-5c36-b44d-155ecbbbe9c3
 
 	column date_key
 		dataType: int64
@@ -169,7 +169,7 @@ table Date
 		annotation SummarizationSetBy = User
 
 	column Reporting_Month_Label = FORMAT('Date'[week_end_date], "mmm yy")
-		lineageTag: 5da0c712-2ac7-4008-85b5-d96e739657c0
+		lineageTag: 2e0f4733-7291-55ee-b2e1-3b83f92ea250
 		summarizeBy: none
 		sortByColumn: Reporting_Month_Sort
 
@@ -179,21 +179,21 @@ table Date
 	column Reporting_Month_Start = DATE(YEAR('Date'[week_end_date]), MONTH('Date'[week_end_date]), 1)
 		dataType: dateTime
 		formatString: mmm yyyy
-		lineageTag: 594ce94d-a8f3-4995-879d-3b03687ecd37
+		lineageTag: def580ad-b05d-5b15-8c9c-86b857071389
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
 
 	column Reporting_Month_Number = MONTH('Date'[week_end_date])
 		formatString: 0
-		lineageTag: aa57aa4c-4ab1-429d-b91e-5a156671d765
+		lineageTag: b5a492c0-342b-512a-a458-4bc3715119d1
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
 
 	column Reporting_Year = YEAR('Date'[week_end_date])
 		formatString: 0
-		lineageTag: 12cee912-a148-477f-be5d-bf78e93b2ef0
+		lineageTag: 730bf06d-6628-5f2b-a5b9-83b17c65a952
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
@@ -203,7 +203,7 @@ table Date
 			'Date'[date_key] >= MIN('Mood Daily'[date_key])
 			    && 'Date'[date_key] <= MAX('Mood Daily'[date_key])
 		isHidden
-		lineageTag: 61d939e1-00b3-4c51-815d-49d4884b3884
+		lineageTag: 49e32482-77c6-56bc-add6-61c7dd437bc1
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
