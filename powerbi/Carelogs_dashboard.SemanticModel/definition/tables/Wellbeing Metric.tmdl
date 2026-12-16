@@ -1,0 +1,125 @@
+table 'Wellbeing Metric'
+	lineageTag: 12274037-2d05-411e-9676-694dea7721c5
+
+	/// Mood or communication, whichever is picked in the Wellbeing Metric slicer.
+	measure 'Selected Trend Score' =
+			IF(
+			    SELECTEDVALUE('Wellbeing Metric'[Trend Metric Order], 0) = 1,
+			    [Average Communication],
+			    [Average Mood]
+			)
+		formatString: 0.0
+		lineageTag: 293c28c4-f746-4ae4-894a-dabd71787a77
+
+	/// Review days for the measure picked in the slicer.
+	measure 'Selected Review Days' =
+			IF(
+			    SELECTEDVALUE('Wellbeing Metric'[Trend Metric Order], 0) = 1,
+			    [Communication Review Days],
+			    [Mood Review Days]
+			)
+		formatString: 0
+		displayFolder: Reviews
+		lineageTag: d6a3f53e-2748-40de-aeb6-8925c1a29b6d
+
+	/// Selected score for all residents together. Blank where the resident has no score, so charts split by resident still follow the resident slicer.
+	measure 'Home Average' =
+			IF(
+			    NOT ISBLANK([Selected Trend Score]),
+			    CALCULATE([Selected Trend Score], REMOVEFILTERS('Resident'))
+			)
+		formatString: 0.0
+		lineageTag: a8f2d344-dbd4-4e6e-aa42-df8ed89e8fe0
+
+	/// The score, only for months with a review day. Drawn as orange markers.
+	measure 'Review Month Marker' = IF([Selected Review Days] > 0, [Selected Trend Score])
+		formatString: 0.0
+		displayFolder: Formatting
+		lineageTag: 105452c6-8b2d-4991-9553-8bb88a1e0fdb
+
+	/// Colour step 1 (lowest) to 5 for the weekly grid.
+	measure 'Wellbeing Cell Step' =
+			VAR Score = [Selected Weekly Metric]
+			VAR IsCommunication = SELECTEDVALUE('Wellbeing Metric'[Trend Metric Order], 0) = 1
+			RETURN
+			    IF(
+			        NOT ISBLANK(Score),
+			        IF(
+			            IsCommunication,
+			            SWITCH(TRUE(), Score < 1.5, 1, Score < 2.5, 2, Score < 3.25, 3, Score < 3.75, 4, 5),
+			            SWITCH(TRUE(), Score < 1.5, 1, Score < 2.5, 2, Score < 3.5, 3, Score < 4.5, 4, 5)
+			        )
+			    )
+		formatString: 0
+		displayFolder: Formatting
+		lineageTag: 9f97218b-8c37-461e-b303-d738d02cfc15
+
+	/// Background of the weekly grid, light (low) to dark (high).
+	measure 'Wellbeing Cell Colour' =
+			SWITCH(
+			    [Wellbeing Cell Step],
+			    1, "#DCEBFB",
+			    2, "#B6D5F8",
+			    3, "#84B9F3",
+			    4, "#3B8BE3",
+			    5, "#1757AC"
+			)
+		displayFolder: Formatting
+		lineageTag: 86df0c7f-cc07-42b4-b8f6-515eb8f1c59e
+
+	/// Text colour of the weekly grid; orange for flagged days.
+	measure 'Wellbeing Cell Font' =
+			SWITCH(
+			    TRUE(),
+			    [Wellbeing Cell Step] >= 4, "#FFFFFF",
+			    [Selected Day Flagged], "#B04A00",
+			    "#10223A"
+			)
+		displayFolder: Formatting
+		lineageTag: eb1b26d0-ba7d-498c-a568-0876dd290008
+
+	column 'Trend Metric'
+		lineageTag: a75f0292-a947-44dc-b3bd-31fc63cf9248
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Trend Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Trend Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend Metric Fields'
+		isHidden
+		lineageTag: a403674a-e60e-4c35-aae4-c4fd0c08130e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Trend Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4059130a-97d8-459b-abb4-7ff29010f66d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Wellbeing Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Mood", NAMEOF('Mood Daily'[Average Mood]), 0),
+				    ("Communication", NAMEOF('Communication Daily'[Average Communication]), 1)
+				}
+
+	annotation PBI_Id = d80384c2fe4846218456a54528266ad5
+

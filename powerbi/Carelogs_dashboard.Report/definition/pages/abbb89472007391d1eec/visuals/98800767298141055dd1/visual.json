@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "98800767298141055dd1",
+  "position": {
+    "x": 8.866995073891626,
+    "y": 568.3743842364532,
+    "z": 12000,
+    "height": 119.70443349753695,
+    "width": 250.04926108374386,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "SELECTED-WEEK SIGNALS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt",
+                      "color": "#257DE0"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Resident Overview",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#10223A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Amber: low/very-low mood or No Communication. ",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#53647A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Red: Incident recorded.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#53647A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,105 @@
+/// One row per staff member per shift, support workers only.
+table 'Staff Shifts'
+	lineageTag: dec2f20a-5de9-4a81-954d-f48c72679778
+
+	/// Number of shifts worked.
+	measure 'Shift Count' = COUNTROWS('Staff Shifts')
+		formatString: 0
+		lineageTag: d81394a2-3019-4e9a-a362-651a801284e5
+
+	/// Average number of residents a staff member logged for in a shift.
+	measure 'Average Residents per Shift' = AVERAGE('Staff Shifts'[resident_count])
+		formatString: 0.0
+		lineageTag: 1a80266b-ae30-4a42-afdf-160489a5373f
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 631e63dc-86a6-45a9-a1ac-5d928486b01c
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column staff_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a674d078-0ba5-4766-adc7-e037987bc615
+		summarizeBy: none
+		sourceColumn: staff_key
+
+		annotation SummarizationSetBy = User
+
+	column shift_type
+		dataType: string
+		lineageTag: 6eb5f5bc-7769-480b-9886-d80293e89170
+		summarizeBy: none
+		sourceColumn: shift_type
+
+		annotation SummarizationSetBy = User
+
+	column first_log_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 591c2a4b-2da1-42c0-8b17-f4d17d190c16
+		summarizeBy: none
+		sourceColumn: first_log_datetime
+
+		annotation SummarizationSetBy = User
+
+	column last_log_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0e20a3da-4ef6-405a-bdfe-f13a163f63b0
+		summarizeBy: none
+		sourceColumn: last_log_datetime
+
+		annotation SummarizationSetBy = User
+
+	column log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d74b9b00-1c63-4bcb-950b-a6d0c7bac793
+		summarizeBy: sum
+		sourceColumn: log_count
+
+		annotation SummarizationSetBy = User
+
+	column resident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c5c8670-7444-4725-9fb7-79af56fb2543
+		summarizeBy: none
+		sourceColumn: resident_count
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: f6b675d6-7d4c-4f2e-899c-6f1b501cd2cc
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition 'Staff Shifts' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactStaffShift = Source{[Schema = "gold", Item = "fact_staff_shift"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactStaffShift,
+				        {
+				            "date_key", "staff_key", "shift_type", "first_log_datetime", "last_log_datetime",
+				            "log_count", "resident_count", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

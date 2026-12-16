@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "3583e3b7fbe89f40225e",
+  "position": {
+    "x": 960.2955665024631,
+    "y": 234.97536945812809,
+    "z": 16500,
+    "height": 75.36945812807882,
+    "width": 305.02463054187194,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "MANAGER REVIEW",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#53647A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Important logs",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#10223A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Staff-bookmarked logs for the selected week",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#53647A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

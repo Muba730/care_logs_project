@@ -1,0 +1,158 @@
+/// Logs that staff bookmarked.
+table 'Important Logs'
+	lineageTag: dfcd7f8c-f3c7-4454-960a-2ef93491a4ef
+
+	/// Residents with at least one bookmarked log.
+	measure 'Resident Alerts' = COALESCE(DISTINCTCOUNT('Important Logs'[resident_key]), 0)
+		formatString: 0
+		lineageTag: fd942ac3-b732-4f71-b8d7-020846a11e97
+
+	/// Number of bookmarked logs.
+	measure 'Bookmarked Log Count' = COALESCE(COUNTROWS('Important Logs'), 0)
+		formatString: 0
+		lineageTag: c475d496-fb7c-4db5-8fc4-e57c96619aa5
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 835bc2d2-e572-4075-9d21-4599ce152626
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bc44e234-0737-4a7c-b810-87e3583c0914
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column staff_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd5f0f4c-714c-4a50-9e11-ad0a1669867b
+		summarizeBy: none
+		sourceColumn: staff_key
+
+		annotation SummarizationSetBy = User
+
+	column log_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e46489f-113d-45e6-8afb-376002f9caa1
+		summarizeBy: none
+		sourceColumn: log_type_key
+
+		annotation SummarizationSetBy = User
+
+	column source_log_id
+		dataType: string
+		isHidden
+		lineageTag: cc6448cb-f038-4392-b7a1-7e715f13d1c0
+		summarizeBy: none
+		sourceColumn: source_log_id
+
+		annotation SummarizationSetBy = User
+
+	column logged_at
+		dataType: dateTime
+		formatString: ddd d mmm hh:nn
+		lineageTag: 6e5d648b-e5f9-4ee7-ba64-95e8058b3996
+		summarizeBy: none
+		sourceColumn: logged_at
+
+		annotation SummarizationSetBy = User
+
+	column shift_type
+		dataType: string
+		lineageTag: 28de09c5-9511-4981-8e6c-0be4fbfb89df
+		summarizeBy: none
+		sourceColumn: shift_type
+
+		annotation SummarizationSetBy = User
+
+	column title
+		dataType: string
+		lineageTag: 7a00ff5e-3788-4286-b9f7-11be56b46f1a
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = User
+
+	column description_clean
+		dataType: string
+		lineageTag: f90a1fd5-8fd5-4c36-801e-9841a031f6da
+		summarizeBy: none
+		sourceColumn: description_clean
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 4cd7b2a5-5357-403b-bb63-7d9134accf21
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	column Important_Log_Display =
+			VAR LogText = COALESCE('Important Logs'[description_clean], "")
+			VAR ShortText = IF(LEN(LogText) > 92, LEFT(LogText, 92) & "…", LogText)
+			VAR StaffId = RELATED('Staff'[staff_id])
+			RETURN
+			    RELATED('Resident'[resident_id]) & " · "
+			        & SUBSTITUTE(COALESCE('Important Logs'[title], "Important log"), " - ", " · ")
+			        & UNICHAR(10) & ShortText
+			        & UNICHAR(10) & FORMAT('Important Logs'[logged_at], "ddd dd MMM · HH:mm")
+			        & IF(NOT ISBLANK(StaffId), " · " & StaffId)
+		lineageTag: 1930ab66-0f6a-4bcc-8db5-d029835d851f
+		summarizeBy: none
+		sortByColumn: logged_at
+
+		annotation SummarizationSetBy = User
+
+	column Full_Log_Display =
+			VAR StaffId = RELATED('Staff'[staff_id])
+			RETURN
+			    RELATED('Resident'[resident_id]) & " · "
+			        & SUBSTITUTE(COALESCE('Important Logs'[title], "Important log"), " - ", " · ")
+			        & UNICHAR(10) & COALESCE('Important Logs'[description_clean], "")
+			        & UNICHAR(10) & FORMAT('Important Logs'[logged_at], "ddd dd MMM · HH:mm")
+			        & IF(NOT ISBLANK(StaffId), " · " & StaffId)
+		lineageTag: dda3bbb6-44fd-4219-8be6-a8d6111b7c04
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Log Summary' = 'Important Logs'[title] & UNICHAR(10) & COALESCE('Important Logs'[description_clean], "")
+		lineageTag: 7672c3de-789d-4650-9d94-e8c76e9de9c7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition 'Important Logs' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactFlaggedLog = Source{[Schema = "gold", Item = "fact_flagged_log"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactFlaggedLog,
+				        {
+				            "date_key", "resident_key", "staff_key", "log_type_key", "source_log_id", "logged_at",
+				            "shift_type", "title", "description_clean", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

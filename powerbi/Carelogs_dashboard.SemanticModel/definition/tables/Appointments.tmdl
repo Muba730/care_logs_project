@@ -1,0 +1,189 @@
+table Appointments
+	lineageTag: fc46ed63-c080-41cc-a39c-14dc25a5ecbc
+
+	/// Number of appointments.
+	measure 'Appointment Count' = COUNTROWS('Appointments')
+		formatString: 0
+		lineageTag: 321c7729-8f4c-4f8f-ae60-5e137ab0a44d
+
+	/// Staff-supported appointments that overlap another one on the same day.
+	measure 'Appointment Conflicts' =
+			COALESCE(
+			    CALCULATE(COUNTROWS('Appointments'), 'Appointments'[has_conflict] = TRUE()),
+			    0
+			)
+		formatString: 0
+		lineageTag: b3d87b63-db85-403c-be1d-2eecf4c329e9
+
+	/// Appointments in the calendar cell, in time order.
+	measure 'Appointment Calendar Text' =
+			CONCATENATEX(
+			    'Appointments',
+			    'Appointments'[Appointment_Display],
+			    UNICHAR(10) & UNICHAR(10),
+			    'Appointments'[scheduled_start_datetime], ASC
+			)
+		displayFolder: Formatting
+		lineageTag: 97c1c7c6-7356-4730-912e-fe30d12a4015
+
+	/// Orange for a conflict, blue for staff-supported, grey for an empty slot.
+	measure 'Appointment Cell Colour' =
+			VAR AppointmentCount = COUNTROWS('Appointments')
+			VAR ConflictCount = CALCULATE(COUNTROWS('Appointments'), 'Appointments'[has_conflict] = TRUE())
+			VAR SupportedCount = CALCULATE(COUNTROWS('Appointments'), 'Appointments'[staff_required] = TRUE())
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(AppointmentCount), "#F4F7FA",
+			        ConflictCount > 0, "#FFE1CC",
+			        SupportedCount > 0, "#E1EEFB",
+			        "#FFFFFF"
+			    )
+		displayFolder: Formatting
+		lineageTag: 7323b831-83eb-4cbe-8f19-1b41efb3c6d1
+
+	column appointment_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90c1b2e4-196e-4deb-85d5-636df1ac5866
+		summarizeBy: none
+		sourceColumn: appointment_date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5708ec32-6cd5-44e1-a7f2-f429f7951144
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column appointment_type
+		dataType: string
+		lineageTag: 0f33cdff-c37f-4b14-a70d-7c732ead9237
+		summarizeBy: none
+		sourceColumn: appointment_type
+
+		annotation SummarizationSetBy = User
+
+	column appointment_status
+		dataType: string
+		lineageTag: 29b5aa7a-cf12-45e4-88f8-e951337c1729
+		summarizeBy: none
+		sourceColumn: appointment_status
+
+		annotation SummarizationSetBy = User
+
+	column scheduled_start_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b943963e-cf1c-45b1-bdf8-3e8d45ddcbe6
+		summarizeBy: none
+		sourceColumn: scheduled_start_datetime
+
+		annotation SummarizationSetBy = User
+
+	column scheduled_end_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5b9a198a-9359-42d1-8653-c437ab626ba3
+		summarizeBy: none
+		sourceColumn: scheduled_end_datetime
+
+		annotation SummarizationSetBy = User
+
+	column staff_required
+		dataType: boolean
+		lineageTag: 3ec8117c-05e1-46d1-b4d1-229e59f725d2
+		summarizeBy: none
+		sourceColumn: staff_required
+
+		annotation SummarizationSetBy = User
+
+	column completed
+		dataType: boolean
+		lineageTag: a6668b48-19c1-41bd-ab2b-7e3cd85f4854
+		summarizeBy: none
+		sourceColumn: completed
+
+		annotation SummarizationSetBy = User
+
+	column has_conflict
+		dataType: boolean
+		lineageTag: 863b67c5-3bd7-4659-afe3-68144b2506c8
+		summarizeBy: none
+		sourceColumn: has_conflict
+
+		annotation SummarizationSetBy = User
+
+	column source_log_id
+		dataType: string
+		isHidden
+		lineageTag: 23eb3540-5365-4bc1-b5fa-1777bba79577
+		summarizeBy: none
+		sourceColumn: source_log_id
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: e8da9048-b665-483c-9ef8-fca73fe75679
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	column Appointment_Period = IF(HOUR('Appointments'[scheduled_start_datetime]) < 12, "AM", "PM")
+		lineageTag: 7fcb8f04-5eb2-4227-bf7a-f992b89d348c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Appointment_Display =
+			COALESCE(RELATED('Resident'[resident_id]), "Unknown resident")
+			    & " · " & 'Appointments'[appointment_type]
+			    & UNICHAR(10)
+			    & FORMAT('Appointments'[scheduled_start_datetime], "HH:mm")
+			    & "–"
+			    & FORMAT('Appointments'[scheduled_end_datetime], "HH:mm")
+		lineageTag: 7d8b4c2c-aeb4-41bc-803a-b9a8bc76d3cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Staff Support' = IF('Appointments'[staff_required], "Staff required", "No staff required")
+		lineageTag: e4b50ca4-99e5-4299-9d1b-ca9c2b785145
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Conflict Note' = IF('Appointments'[has_conflict], "Overlaps another staff-supported booking", "")
+		lineageTag: 78e9bf6a-62e1-40cc-94e5-e8175a9b8bf7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Appointments = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactAppointment = Source{[Schema = "gold", Item = "fact_appointment"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactAppointment,
+				        {
+				            "appointment_date_key", "resident_key", "appointment_type", "appointment_status",
+				            "scheduled_start_datetime", "scheduled_end_datetime", "staff_required", "completed",
+				            "has_conflict", "source_log_id", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,76 @@
+table Resident
+	lineageTag: cb0c7d73-1886-452a-9590-aaf00fb73885
+
+	/// Number of residents.
+	measure 'Resident Count' = COUNTROWS('Resident')
+		formatString: 0
+		lineageTag: d9b4b8b6-d2c4-4acd-a678-d0ccb415fb62
+
+	/// 3 = incident, 2 = flagged for review, 1 = no concerns.
+	measure 'Resident Status Score' =
+			VAR HasIncident = [Incident Count] > 0
+			VAR NeedsReview = [Mood Review Days] + [Communication Review Days] + [Medication Review Weeks] > 0
+			RETURN
+			    SWITCH(TRUE(), HasIncident, 3, NeedsReview, 2, 1)
+		formatString: 0
+		lineageTag: f461b9dc-748f-4629-ac72-f0dbafc302d0
+
+	/// Dot shown in the resident status grid.
+	measure 'Resident Status Icon' = UNICHAR(9679)
+		displayFolder: Formatting
+		lineageTag: 61c01ecc-204a-4101-b6ae-2e0550ea850e
+
+	/// Red for an incident, orange for a review flag, grey for no concerns.
+	measure 'Resident Status Colour' =
+			SWITCH(
+			    [Resident Status Score],
+			    3, "#D1495B",
+			    2, "#FF7A1A",
+			    "#9FB3C8"
+			)
+		displayFolder: Formatting
+		lineageTag: 5bd8a317-638c-4b5f-a5d6-ce58d4ecb1be
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27fc1ab9-703e-4b89-8b0c-029b680c78ea
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_id
+		dataType: string
+		lineageTag: 0a1ed7d5-c8f2-4efb-91c8-0e193891bfff
+		summarizeBy: none
+		sourceColumn: resident_id
+
+		annotation SummarizationSetBy = User
+
+	column resident_name
+		dataType: string
+		lineageTag: 37d73bf8-1a66-4a94-b82f-8c8e410ff2d9
+		summarizeBy: none
+		sourceColumn: resident_name
+
+		annotation SummarizationSetBy = User
+
+	partition Resident = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    DimResident = Source{[Schema = "gold", Item = "dim_resident"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        DimResident,
+				        {
+				            "resident_key", "resident_id", "resident_name"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

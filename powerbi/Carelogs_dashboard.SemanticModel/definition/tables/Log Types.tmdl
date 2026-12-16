@@ -1,0 +1,54 @@
+table 'Log Types'
+	lineageTag: f427d9d8-759b-40d1-9729-ca2dba4a13f6
+
+	column log_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 791ce327-91a6-4536-b13c-39f00ac21318
+		summarizeBy: none
+		sourceColumn: log_type_key
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 5ee24f8d-5525-4508-95ce-a38cf044bafb
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column item
+		dataType: string
+		lineageTag: 0eece4b6-0ba2-4e7e-ad8d-df2ddef0f5dc
+		summarizeBy: none
+		sourceColumn: item
+
+		annotation SummarizationSetBy = User
+
+	column log_type_name
+		dataType: string
+		lineageTag: e0cf7f6d-f04a-4fd4-b2be-c3b36948e1ed
+		summarizeBy: none
+		sourceColumn: log_type_name
+
+		annotation SummarizationSetBy = User
+
+	partition 'Log Types' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    DimLogType = Source{[Schema = "gold", Item = "dim_log_type"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        DimLogType,
+				        {
+				            "log_type_key", "category", "item", "log_type_name"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,172 @@
+table 'Communication Daily'
+	lineageTag: fffb1281-fa0b-4b4e-8bc2-4f08ad4d87f4
+
+	/// Average communication score per log, from 1 (no response) to 4 (expansive).
+	measure 'Average Communication' =
+			VAR ScoreTotal =
+			    SUM('Communication Daily'[no_response_count]) * 1
+			        + SUM('Communication Daily'[minimal_count]) * 2
+			        + SUM('Communication Daily'[normal_count]) * 3
+			        + SUM('Communication Daily'[expansive_count]) * 4
+			RETURN
+			    DIVIDE(ScoreTotal, SUM('Communication Daily'[total_log_count]))
+		formatString: 0.0
+		lineageTag: ff559c02-6894-418d-ab67-47be85a23839
+
+	/// Resident-days flagged for review in gold.
+	measure 'Communication Review Days' =
+			COALESCE(
+			    CALCULATE(COUNTROWS('Communication Daily'), 'Communication Daily'[requires_review] = TRUE()),
+			    0
+			)
+		formatString: 0
+		displayFolder: Reviews
+		lineageTag: a4a585ed-124b-4065-b12d-a0a837ed5c69
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27e99800-5d6a-48d0-9b5d-8d7e3bc74bfb
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 460f786f-6905-4b84-b659-f1528ac054eb
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column day_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bdf0ac97-a539-4b54-bf1a-9d117ee9e922
+		summarizeBy: sum
+		sourceColumn: day_log_count
+
+		annotation SummarizationSetBy = User
+
+	column night_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b2138ff-b842-45ed-865f-2ea6f479ed10
+		summarizeBy: sum
+		sourceColumn: night_log_count
+
+		annotation SummarizationSetBy = User
+
+	column total_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ddb239a-d42f-4dc1-9c5c-3412ccbedf0b
+		summarizeBy: sum
+		sourceColumn: total_log_count
+
+		annotation SummarizationSetBy = User
+
+	column expected_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e4369440-5d2f-4b64-9683-6deee2ff6972
+		summarizeBy: sum
+		sourceColumn: expected_log_count
+
+		annotation SummarizationSetBy = User
+
+	column missing_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd90a91-f492-4df1-a969-afbdca154319
+		summarizeBy: sum
+		sourceColumn: missing_log_count
+
+		annotation SummarizationSetBy = User
+
+	column no_response_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cc571d1-94c9-49dc-aab5-cb0843cdd075
+		summarizeBy: sum
+		sourceColumn: no_response_count
+
+		annotation SummarizationSetBy = User
+
+	column minimal_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2569cdc8-6b58-45cf-b9bd-42d51b6f21ff
+		summarizeBy: sum
+		sourceColumn: minimal_count
+
+		annotation SummarizationSetBy = User
+
+	column normal_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 88a1329c-04f7-4a96-9b0a-5ebef347aa20
+		summarizeBy: sum
+		sourceColumn: normal_count
+
+		annotation SummarizationSetBy = User
+
+	column expansive_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fc45d74e-5a4b-49c9-8580-6cefde74482f
+		summarizeBy: sum
+		sourceColumn: expansive_count
+
+		annotation SummarizationSetBy = User
+
+	column average_communication
+		dataType: double
+		formatString: 0.00
+		lineageTag: 00ecddec-136f-4a90-b518-080bad419b22
+		summarizeBy: none
+		sourceColumn: average_communication
+
+		annotation SummarizationSetBy = User
+
+	column requires_review
+		dataType: boolean
+		lineageTag: faeb2598-6608-481b-98d8-45856671bfa2
+		summarizeBy: none
+		sourceColumn: requires_review
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: ba92e5b0-7f86-47f2-ac78-cbd60b3920b9
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition 'Communication Daily' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactCommunication = Source{[Schema = "gold", Item = "fact_communication"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactCommunication,
+				        {
+				            "date_key", "resident_key", "day_log_count", "night_log_count", "total_log_count",
+				            "expected_log_count", "missing_log_count", "no_response_count", "minimal_count",
+				            "normal_count", "expansive_count", "average_communication", "requires_review",
+				            "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

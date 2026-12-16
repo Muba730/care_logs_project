@@ -1,0 +1,85 @@
+/// Weeks, months and years for the medication period slicer.
+table 'Medication Period'
+	lineageTag: 1bedf0f0-db0f-4667-b11d-dddf150dd963
+
+	column Period
+		lineageTag: ebfcd4ea-9b33-4c2c-afb1-8d0d0a5f76fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Label'
+		lineageTag: bd390acf-9eaf-48a3-b77c-9af456768fcf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period Label]
+		sortByColumn: 'Sort Key'
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Start'
+		formatString: Long Date
+		lineageTag: 1622798c-2dc2-4114-a75c-df02d89014d1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period Start]
+
+		annotation SummarizationSetBy = User
+
+	column 'Period End'
+		formatString: Long Date
+		lineageTag: 9c784193-65da-4f54-a24b-ab3e04961452
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period End]
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Key'
+		isHidden
+		formatString: 0
+		lineageTag: 9a028deb-dc6e-4372-9b78-184b1db25416
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort Key]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Medication Period' = calculated
+		mode: import
+		source =
+				VAR ReportingDays = FILTER('Date', 'Date'[In_Reporting_Range])
+				VAR WeekPeriods =
+				    SELECTCOLUMNS(
+				        SUMMARIZE(ReportingDays, 'Date'[week_start_date], 'Date'[week_end_date]),
+				        "Period", "Week",
+				        "Period Label", FORMAT('Date'[week_start_date], "dd MMM") & " – " & FORMAT('Date'[week_end_date], "dd MMM yyyy"),
+				        "Period Start", 'Date'[week_start_date],
+				        "Period End", 'Date'[week_end_date],
+				        "Sort Key", YEAR('Date'[week_start_date]) * 10000 + MONTH('Date'[week_start_date]) * 100 + DAY('Date'[week_start_date])
+				    )
+				VAR MonthPeriods =
+				    SELECTCOLUMNS(
+				        SUMMARIZE(ReportingDays, 'Date'[Reporting_Month], 'Date'[Reporting_Month_Sort]),
+				        "Period", "Month",
+				        "Period Label", 'Date'[Reporting_Month],
+				        "Period Start", CALCULATE(MIN('Date'[full_date])),
+				        "Period End", CALCULATE(MAX('Date'[full_date])),
+				        "Sort Key", 'Date'[Reporting_Month_Sort]
+				    )
+				VAR YearPeriods =
+				    SELECTCOLUMNS(
+				        SUMMARIZE(ReportingDays, 'Date'[Reporting_Year]),
+				        "Period", "Year",
+				        "Period Label", FORMAT('Date'[Reporting_Year], "0"),
+				        "Period Start", CALCULATE(MIN('Date'[full_date])),
+				        "Period End", CALCULATE(MAX('Date'[full_date])),
+				        "Sort Key", 'Date'[Reporting_Year]
+				    )
+				RETURN
+				    UNION(WeekPeriods, MonthPeriods, YearPeriods)
+
+	annotation PBI_Id = fe04d80f12764b539da00adeabf8862c
+
