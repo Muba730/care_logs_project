@@ -1,0 +1,36 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["SqlServer", "SqlDatabase", "Resident", "Staff", "Date", "Log Types", "Appointments", "Important Logs", "Communication Daily", "Medication", "Mood Daily", "Incidents", "Daily Log Counts", "Staff Shifts", "Staff Involvement"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table Resident
+ref table Staff
+ref table 'Log Types'
+ref table Appointments
+ref table 'Communication Daily'
+ref table 'Mood Daily'
+ref table Medication
+ref table Incidents
+ref table 'Important Logs'
+ref table 'Daily Log Counts'
+ref table 'Staff Shifts'
+ref table 'Staff Involvement'
+ref table 'Medication View'
+ref table 'Medication Period'
+ref table 'Wellbeing Metric'
+ref table 'Wellbeing Week Calendar'
+
+ref cultureInfo en-GB
+

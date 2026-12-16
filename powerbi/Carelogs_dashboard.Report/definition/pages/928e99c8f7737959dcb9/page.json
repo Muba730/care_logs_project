@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "928e99c8f7737959dcb9",
+  "displayName": "Medication & incidents",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "0023db5ac0e4cffc0a2e",
+      "target": "7a95244c536d9501c29b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0023db5ac0e4cffc0a2e",
+      "target": "90dbf2d66b6c07b28f35",
+      "type": "NoFilter"
+    },
+    {
+      "source": "90dbf2d66b6c07b28f35",
+      "target": "7a95244c536d9501c29b",
+      "type": "NoFilter"
+    }
+  ]
+}

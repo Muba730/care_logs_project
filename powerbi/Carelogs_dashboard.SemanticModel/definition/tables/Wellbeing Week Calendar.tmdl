@@ -1,0 +1,129 @@
+/// Seven rows per week that has care logs, used for the weekly wellbeing grid.
+table 'Wellbeing Week Calendar'
+	lineageTag: 154db933-4433-4dd9-9929-aa8b42a1d0df
+
+	/// Title for the weekly wellbeing grid.
+	measure 'Selected Week Title' = "Week of " & SELECTEDVALUE('Wellbeing Week Calendar'[Week Label])
+		displayFolder: Titles
+		lineageTag: ddd71be7-6109-411e-8db3-79040ef3cdbb
+
+	/// Mood or communication score for one day of the weekly grid.
+	measure 'Selected Weekly Metric' =
+			VAR SelectedDay = SELECTEDVALUE('Wellbeing Week Calendar'[Day Date])
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedDay),
+			        CALCULATE([Selected Trend Score], REMOVEFILTERS('Date'), 'Date'[full_date] = SelectedDay)
+			    )
+		formatString: 0.0
+		lineageTag: 7010760c-66cb-4f72-a92e-0fa2174d3830
+
+	/// TRUE when gold flagged that resident-day for review.
+	measure 'Selected Day Flagged' =
+			VAR SelectedDay = SELECTEDVALUE('Wellbeing Week Calendar'[Day Date])
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedDay),
+			        CALCULATE([Selected Review Days], REMOVEFILTERS('Date'), 'Date'[full_date] = SelectedDay) > 0
+			    )
+		lineageTag: c92b4404-cfbb-4ed1-af6d-7717a64a0b57
+
+	/// Cell text for the weekly grid; a dot marks a flagged day.
+	measure 'Selected Weekly Label' =
+			VAR Score = [Selected Weekly Metric]
+			RETURN
+			    IF(NOT ISBLANK(Score), IF([Selected Day Flagged], "● ", "") & FORMAT(Score, "0.0"))
+		displayFolder: Formatting
+		lineageTag: f2e12e93-039b-4ece-9abf-5757a219e623
+
+	column 'Week Start'
+		formatString: Long Date
+		lineageTag: 8eff4b6e-83a9-4b22-855f-f8307f6b6b5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week Start]
+
+		annotation SummarizationSetBy = User
+
+	column 'Week End'
+		formatString: Long Date
+		lineageTag: 74718383-1818-4e64-b452-23b43a44e801
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week End]
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Label'
+		lineageTag: 154cb332-f2bd-4a56-91fe-f15906fa304f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week Label]
+		sortByColumn: 'Week Sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Sort'
+		isHidden
+		formatString: 0
+		lineageTag: c3c855d6-6dfa-41e1-a28d-31d767b22842
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week Sort]
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Index'
+		isHidden
+		formatString: 0
+		lineageTag: aa28cb62-a4fb-46ce-977d-4e04180ebfe2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Index]
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Date'
+		formatString: Long Date
+		lineageTag: 35b3355a-8e3c-4d24-a61c-3fd65c39bded
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Date]
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Label'
+		lineageTag: b9a1696d-7cf1-415b-94a7-b4546b00f22e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Label]
+		sortByColumn: 'Day Index'
+
+		annotation SummarizationSetBy = User
+
+	partition 'Wellbeing Week Calendar' = calculated
+		mode: import
+		source =
+				VAR LoggedWeeks =
+				    SELECTCOLUMNS(
+				        SUMMARIZE(FILTER('Date', 'Date'[In_Reporting_Range]), 'Date'[week_start_date]),
+				        "Week Start", 'Date'[week_start_date]
+				    )
+				RETURN
+				    GENERATE(
+				        LoggedWeeks,
+				        VAR WeekStart = [Week Start]
+				        RETURN
+				            SELECTCOLUMNS(
+				                GENERATESERIES(0, 6, 1),
+				                "Week End", WeekStart + 6,
+				                "Week Label", FORMAT(WeekStart, "dd MMMM yyyy"),
+				                "Week Sort", YEAR(WeekStart) * 10000 + MONTH(WeekStart) * 100 + DAY(WeekStart),
+				                "Day Index", [Value],
+				                "Day Date", WeekStart + [Value],
+				                "Day Label", FORMAT(WeekStart + [Value], "ddd dd")
+				            )
+				    )
+
+	annotation PBI_Id = 298947ccf2fd41cd82cd1a9db53798ea
+

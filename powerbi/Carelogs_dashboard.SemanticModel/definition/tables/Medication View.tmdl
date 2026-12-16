@@ -1,0 +1,37 @@
+table 'Medication View'
+	lineageTag: 3b662f4b-38ec-4d35-ad3d-4ee0a4ed936b
+
+	column Period
+		lineageTag: 9a4663d9-d9df-46e3-b552-ebaee200a8f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: 19439439-b716-4510-b5e6-06ed88fd935a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medication View' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Period", STRING,
+				    "Sort", INTEGER,
+				    {
+				        {"Week", 0},
+				        {"Month", 1},
+				        {"Year", 2}
+				    }
+				)
+
+	annotation PBI_Id = 5d43a25f22d94d99864bba17a3735524
+

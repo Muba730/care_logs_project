@@ -1,0 +1,132 @@
+table Incidents
+	lineageTag: 1c30178b-cbdd-4143-aca3-d140b8249b5c
+
+	/// Number of incidents.
+	measure 'Incident Count' = COALESCE(COUNTROWS('Incidents'), 0)
+		formatString: 0
+		lineageTag: 92c4f940-3ec6-4c5b-93b0-ac06d3fd1ce5
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37aef2f3-116f-4161-b4ad-548e9fff5d03
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18371121-28a1-43f8-a765-f1bdbfb08c27
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column staff_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf80aa4f-9d59-429c-938d-1e19007f1b08
+		summarizeBy: none
+		sourceColumn: staff_key
+
+		annotation SummarizationSetBy = User
+
+	column incident_type
+		dataType: string
+		lineageTag: 1e5c749a-59d6-4834-873d-b95069893f83
+		summarizeBy: none
+		sourceColumn: incident_type
+
+		annotation SummarizationSetBy = User
+
+	column incident_detail
+		dataType: string
+		lineageTag: 7860f097-83ac-4871-8a99-d75b66e60cbc
+		summarizeBy: none
+		sourceColumn: incident_detail
+
+		annotation SummarizationSetBy = User
+
+	column incident_datetime
+		dataType: dateTime
+		formatString: ddd d mmm hh:nn
+		lineageTag: 710bf815-db79-4de1-82dd-a770172f242c
+		summarizeBy: none
+		sourceColumn: incident_datetime
+
+		annotation SummarizationSetBy = User
+
+	column shift_type
+		dataType: string
+		lineageTag: ac17ff7d-4e03-4f37-bc79-b74564512a9d
+		summarizeBy: none
+		sourceColumn: shift_type
+
+		annotation SummarizationSetBy = User
+
+	column witnessed_by
+		dataType: string
+		lineageTag: 5aa5333c-48d9-4d94-b4b2-30d8d52da887
+		summarizeBy: none
+		sourceColumn: witnessed_by
+
+		annotation SummarizationSetBy = User
+
+	column description_clean
+		dataType: string
+		lineageTag: ae5300cb-a3cf-4ba6-bfc4-746eaded7698
+		summarizeBy: none
+		sourceColumn: description_clean
+
+		annotation SummarizationSetBy = User
+
+	column bookmarked
+		dataType: boolean
+		lineageTag: 09d1429b-c11e-4796-befc-3605a17a5c16
+		summarizeBy: none
+		sourceColumn: bookmarked
+
+		annotation SummarizationSetBy = User
+
+	column source_log_id
+		dataType: string
+		isHidden
+		lineageTag: ebfef8ae-3124-499c-9e1c-3ff671d96ab6
+		summarizeBy: none
+		sourceColumn: source_log_id
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: ce873493-903c-4609-8969-50d23a1790fe
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition Incidents = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactIncident = Source{[Schema = "gold", Item = "fact_incident"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactIncident,
+				        {
+				            "date_key", "resident_key", "staff_key", "incident_type", "incident_detail",
+				            "incident_datetime", "shift_type", "witnessed_by", "description_clean", "bookmarked",
+				            "source_log_id", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

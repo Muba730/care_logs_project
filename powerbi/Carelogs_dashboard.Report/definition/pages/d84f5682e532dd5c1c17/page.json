@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d84f5682e532dd5c1c17",
+  "displayName": "Wellbeing",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F7FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "896419cd9a72b01dfef1",
+      "target": "147f676d75b5ff8863dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "896419cd9a72b01dfef1",
+      "target": "e072f5132897ee7063e8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e072f5132897ee7063e8",
+      "target": "147f676d75b5ff8863dd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e072f5132897ee7063e8",
+      "target": "896419cd9a72b01dfef1",
+      "type": "NoFilter"
+    }
+  ]
+}

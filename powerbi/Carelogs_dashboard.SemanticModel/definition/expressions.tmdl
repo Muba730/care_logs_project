@@ -1,0 +1,10 @@
+expression SqlServer = "your-server.database.windows.net" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c2c9ec35-44e2-45cc-87e5-7d4dcdf40f32
+
+	annotation PBI_ResultType = Text
+
+expression SqlDatabase = "Care_Database" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d6daca1f-0fb9-440e-885a-951973379516
+
+	annotation PBI_ResultType = Text
+

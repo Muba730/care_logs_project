@@ -1,0 +1,192 @@
+table 'Mood Daily'
+	lineageTag: a6e09c8b-5e4d-40f7-ad7b-f6faece72011
+
+	/// Average mood score per log, from 1 (very low) to 5 (very good).
+	measure 'Average Mood' =
+			VAR ScoreTotal =
+			    SUM('Mood Daily'[very_low_count]) * 1
+			        + SUM('Mood Daily'[low_count]) * 2
+			        + SUM('Mood Daily'[okay_count]) * 3
+			        + SUM('Mood Daily'[good_count]) * 4
+			        + SUM('Mood Daily'[very_good_count]) * 5
+			RETURN
+			    DIVIDE(ScoreTotal, SUM('Mood Daily'[mood_log_count]))
+		formatString: 0.0
+		lineageTag: 9160e78d-62cf-466a-b3e6-6e85720a6771
+
+	/// Resident-days flagged for review in gold.
+	measure 'Mood Review Days' =
+			COALESCE(
+			    CALCULATE(COUNTROWS('Mood Daily'), 'Mood Daily'[requires_review] = TRUE()),
+			    0
+			)
+		formatString: 0
+		displayFolder: Reviews
+		lineageTag: ba4ce6b2-1445-4d45-9558-a3fe67edae17
+
+	/// Resident-days flagged for mood or communication review (a day flagged for both counts once).
+	measure 'Days Flagged' =
+			VAR MoodDays =
+			    SELECTCOLUMNS(
+			        FILTER('Mood Daily', 'Mood Daily'[requires_review]),
+			        "Day", 'Mood Daily'[date_key],
+			        "Resident", 'Mood Daily'[resident_key]
+			    )
+			VAR CommunicationDays =
+			    SELECTCOLUMNS(
+			        FILTER('Communication Daily', 'Communication Daily'[requires_review]),
+			        "Day", 'Communication Daily'[date_key],
+			        "Resident", 'Communication Daily'[resident_key]
+			    )
+			RETURN
+			    COALESCE(COUNTROWS(DISTINCT(UNION(MoodDays, CommunicationDays))), 0)
+		formatString: 0
+		displayFolder: Reviews
+		lineageTag: ae2a75a9-2edc-46d1-b955-4dec8150e4e7
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a5a61b54-1b28-42e6-bdb1-358552002f47
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1f4cd34-3ecc-40b3-bb8c-1af3446a29c1
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column mood_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c8bfab9-b3b6-4209-be36-83e7d538db7f
+		summarizeBy: sum
+		sourceColumn: mood_log_count
+
+		annotation SummarizationSetBy = User
+
+	column expected_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 91e96f82-82eb-4d29-9a4c-331b737d43a9
+		summarizeBy: sum
+		sourceColumn: expected_log_count
+
+		annotation SummarizationSetBy = User
+
+	column missing_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4470a9e8-3392-4482-91c1-92c7eb222442
+		summarizeBy: sum
+		sourceColumn: missing_log_count
+
+		annotation SummarizationSetBy = User
+
+	column very_low_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5314d028-317d-46c6-90a5-74706a7cb6b1
+		summarizeBy: sum
+		sourceColumn: very_low_count
+
+		annotation SummarizationSetBy = User
+
+	column low_count
+		dataType: int64
+		formatString: 0
+		lineageTag: aabef5b7-0e6a-440a-82da-508c20691b2c
+		summarizeBy: sum
+		sourceColumn: low_count
+
+		annotation SummarizationSetBy = User
+
+	column okay_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ec345b9e-3ec8-4881-87d8-d53d1d73b120
+		summarizeBy: sum
+		sourceColumn: okay_count
+
+		annotation SummarizationSetBy = User
+
+	column good_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 406edb3d-bd61-4d2e-aab4-1b7299db266f
+		summarizeBy: sum
+		sourceColumn: good_count
+
+		annotation SummarizationSetBy = User
+
+	column very_good_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 96bcaf67-2c16-4d96-9bd8-aafc4d52a5cb
+		summarizeBy: sum
+		sourceColumn: very_good_count
+
+		annotation SummarizationSetBy = User
+
+	column average_mood_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: b0737bda-6094-44a4-8d2a-1461a9b2ae82
+		summarizeBy: none
+		sourceColumn: average_mood_score
+
+		annotation SummarizationSetBy = User
+
+	column minimum_mood_score
+		dataType: int64
+		formatString: 0
+		lineageTag: cc77aafb-0675-4128-81a1-19dd46d3b4dc
+		summarizeBy: none
+		sourceColumn: minimum_mood_score
+
+		annotation SummarizationSetBy = User
+
+	column requires_review
+		dataType: boolean
+		lineageTag: ef2ee143-b41b-4a70-a0ff-964def8d335f
+		summarizeBy: none
+		sourceColumn: requires_review
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: ce37aad0-9c27-4356-89a5-02db3fd846fa
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition 'Mood Daily' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactMoodDaily = Source{[Schema = "gold", Item = "fact_mood_daily"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactMoodDaily,
+				        {
+				            "date_key", "resident_key", "mood_log_count", "expected_log_count", "missing_log_count",
+				            "very_low_count", "low_count", "okay_count", "good_count", "very_good_count",
+				            "average_mood_score", "minimum_mood_score", "requires_review", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

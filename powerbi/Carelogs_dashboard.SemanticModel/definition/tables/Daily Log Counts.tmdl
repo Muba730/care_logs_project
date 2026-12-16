@@ -1,0 +1,102 @@
+/// Number of logs per day, resident, staff member, log type and shift.
+table 'Daily Log Counts'
+	lineageTag: 7a6ff700-32e6-4bc0-a4dc-cd1f5c9cb152
+
+	/// Number of care logs.
+	measure 'Log Count' = SUM('Daily Log Counts'[log_count])
+		formatString: #,0
+		lineageTag: 5d3458ef-0dbd-4f1e-be4a-88607b7e6342
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a96e6bbd-ef1d-4d04-975d-105f255b16d5
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2765acb4-14da-4842-8a7d-c8f8174d656c
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column staff_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2db60806-2d11-421a-9bf1-2f8f7a3d322e
+		summarizeBy: none
+		sourceColumn: staff_key
+
+		annotation SummarizationSetBy = User
+
+	column log_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 70d6b083-8ac1-4ec4-887d-f1bbd9d89a37
+		summarizeBy: none
+		sourceColumn: log_type_key
+
+		annotation SummarizationSetBy = User
+
+	column shift_type
+		dataType: string
+		lineageTag: 9ae2eebb-07f3-4cf2-b584-8ac380b447a6
+		summarizeBy: none
+		sourceColumn: shift_type
+
+		annotation SummarizationSetBy = User
+
+	column log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 44db888c-ce22-4a9a-b279-c2c583bd3701
+		summarizeBy: sum
+		sourceColumn: log_count
+
+		annotation SummarizationSetBy = User
+
+	column bookmarked_log_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 40c769bf-ce5a-4706-becc-1c3c697b9197
+		summarizeBy: sum
+		sourceColumn: bookmarked_log_count
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: 4d54de5c-f8a9-455a-8a66-e67e52887df3
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition 'Daily Log Counts' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    AggLogCountDaily = Source{[Schema = "gold", Item = "agg_log_count_daily"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        AggLogCountDaily,
+				        {
+				            "date_key", "resident_key", "staff_key", "log_type_key", "shift_type", "log_count",
+				            "bookmarked_log_count", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

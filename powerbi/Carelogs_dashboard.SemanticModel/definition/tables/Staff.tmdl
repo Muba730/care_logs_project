@@ -1,0 +1,54 @@
+table Staff
+	lineageTag: 430b51ae-c389-4b0c-ad48-b670b40cdb33
+
+	column staff_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd67e081-809d-4ffd-ac6a-37361b81ba5a
+		summarizeBy: none
+		sourceColumn: staff_key
+
+		annotation SummarizationSetBy = User
+
+	column staff_id
+		dataType: string
+		lineageTag: a9eed1a6-e260-4195-940d-e3bb713d2200
+		summarizeBy: none
+		sourceColumn: staff_id
+
+		annotation SummarizationSetBy = User
+
+	column staff_role
+		dataType: string
+		lineageTag: 3a4e8ea6-6eab-4f07-99b3-6d44c10fc5e7
+		summarizeBy: none
+		sourceColumn: staff_role
+
+		annotation SummarizationSetBy = User
+
+	column is_support_worker
+		dataType: boolean
+		lineageTag: 8df73dd2-965f-4587-b1a4-3b046dfd3663
+		summarizeBy: none
+		sourceColumn: is_support_worker
+
+		annotation SummarizationSetBy = User
+
+	partition Staff = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    DimStaff = Source{[Schema = "gold", Item = "dim_staff"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        DimStaff,
+				        {
+				            "staff_key", "staff_id", "staff_role", "is_support_worker"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+

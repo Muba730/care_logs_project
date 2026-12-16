@@ -1,0 +1,201 @@
+table Medication
+	lineageTag: fc183f6a-449c-47b0-9958-319e322cd726
+
+	/// Accepted doses as a share of accepted plus refused doses.
+	measure 'Medication Adherence %' =
+			DIVIDE(
+			    SUM('Medication'[accepted_dose_count]),
+			    SUM('Medication'[accepted_dose_count]) + SUM('Medication'[refused_dose_count])
+			)
+		formatString: 0.0%
+		lineageTag: dbedbf18-3d4f-459d-ba84-adcc52cdce90
+
+	/// Number of refused doses.
+	measure 'Refused Doses' = SUM('Medication'[refused_dose_count])
+		formatString: 0
+		lineageTag: d6270bc4-bdf3-4e5c-b278-c1f05d121c61
+
+	/// Adherence for the week, month or year picked in the Medication Period slicer.
+	measure 'Medication Adherence Selected' =
+			VAR PeriodStart = SELECTEDVALUE('Medication Period'[Period Start])
+			VAR PeriodEnd = SELECTEDVALUE('Medication Period'[Period End])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PeriodStart),
+			        CALCULATE(
+			            [Medication Adherence %],
+			            REMOVEFILTERS('Date'),
+			            DATESBETWEEN('Date'[full_date], PeriodStart, PeriodEnd)
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: Selected period
+		lineageTag: c80710e0-6169-4802-9a32-9ceb75104eba
+
+	/// Refused doses in the period picked in the Medication Period slicer.
+	measure 'Refused Doses Selected' =
+			VAR PeriodStart = SELECTEDVALUE('Medication Period'[Period Start])
+			VAR PeriodEnd = SELECTEDVALUE('Medication Period'[Period End])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PeriodStart),
+			        CALCULATE(
+			            [Refused Doses],
+			            REMOVEFILTERS('Date'),
+			            DATESBETWEEN('Date'[full_date], PeriodStart, PeriodEnd)
+			        ) + 0
+			    )
+		formatString: 0
+		displayFolder: Selected period
+		lineageTag: 438fd3d4-cc45-4755-b142-aeddb56cd527
+
+	/// Resident-weeks flagged for review in the period picked.
+	measure 'Medication Review Weeks Selected' =
+			VAR PeriodStart = SELECTEDVALUE('Medication Period'[Period Start])
+			VAR PeriodEnd = SELECTEDVALUE('Medication Period'[Period End])
+			RETURN
+			    IF(
+			        NOT ISBLANK(PeriodStart),
+			        CALCULATE(
+			            [Medication Review Weeks],
+			            REMOVEFILTERS('Date'),
+			            DATESBETWEEN('Date'[full_date], PeriodStart, PeriodEnd)
+			        )
+			    )
+		formatString: 0
+		displayFolder: Selected period
+		lineageTag: 08fa9f64-2898-4a6b-806f-b0b209b5271f
+
+	/// Second line of the refused-doses bar labels.
+	measure 'Taken Label' = FORMAT([Medication Adherence Selected], "0.0%") & " taken"
+		displayFolder: Formatting
+		lineageTag: 0f168a8b-74db-4124-886c-20adf2a05f76
+
+	/// Resident-weeks flagged for review in gold.
+	measure 'Medication Review Weeks' =
+			COALESCE(
+			    CALCULATE(COUNTROWS('Medication'), 'Medication'[requires_review] = TRUE()),
+			    0
+			)
+		formatString: 0
+		displayFolder: Reviews
+		lineageTag: 261e734a-8574-4c5f-92fa-2f2d8915e708
+
+	column week_start_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76c199b1-db72-4063-b06e-17b47fdbb739
+		summarizeBy: none
+		sourceColumn: week_start_date_key
+
+		annotation SummarizationSetBy = User
+
+	column resident_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b16a0acb-a9d9-4d01-9c3f-5f7670c989b5
+		summarizeBy: none
+		sourceColumn: resident_key
+
+		annotation SummarizationSetBy = User
+
+	column total_dose_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d526616-6ed1-4849-b6b9-4d4997c2a60d
+		summarizeBy: sum
+		sourceColumn: total_dose_count
+
+		annotation SummarizationSetBy = User
+
+	column accepted_dose_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3802aebf-8386-46d4-ad7e-5b5799c1059d
+		summarizeBy: sum
+		sourceColumn: accepted_dose_count
+
+		annotation SummarizationSetBy = User
+
+	column refused_dose_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f3f87e8a-12c0-4235-9d4c-d99e82e91b70
+		summarizeBy: sum
+		sourceColumn: refused_dose_count
+
+		annotation SummarizationSetBy = User
+
+	column prn_dose_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ae6654b2-31cb-483d-af71-3a7549ecb362
+		summarizeBy: sum
+		sourceColumn: prn_dose_count
+
+		annotation SummarizationSetBy = User
+
+	column has_baseline
+		dataType: boolean
+		lineageTag: 5f5fd46c-58b5-48d6-a3b8-d04717294e19
+		summarizeBy: none
+		sourceColumn: has_baseline
+
+		annotation SummarizationSetBy = User
+
+	column baseline_median_doses
+		dataType: double
+		formatString: 0.00
+		lineageTag: 60fb9e10-6cfd-47a7-b7f4-5cc47705c785
+		summarizeBy: none
+		sourceColumn: baseline_median_doses
+
+		annotation SummarizationSetBy = User
+
+	column percentage_of_baseline
+		dataType: double
+		formatString: 0.00
+		lineageTag: 157944a2-2e48-4a95-9382-df0002b39dfb
+		summarizeBy: none
+		sourceColumn: percentage_of_baseline
+
+		annotation SummarizationSetBy = User
+
+	column requires_review
+		dataType: boolean
+		lineageTag: 927cf54d-cc2b-41ad-9d9d-be41bb3b4f37
+		summarizeBy: none
+		sourceColumn: requires_review
+
+		annotation SummarizationSetBy = User
+
+	column source_file
+		dataType: string
+		isHidden
+		lineageTag: f83d029a-a543-45ae-b2bf-311b654fe021
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = User
+
+	partition Medication = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    FactMedication = Source{[Schema = "gold", Item = "fact_medication"]}[Data],
+				    SelectedColumns = Table.SelectColumns(
+				        FactMedication,
+				        {
+				            "week_start_date_key", "resident_key", "total_dose_count", "accepted_dose_count",
+				            "refused_dose_count", "prn_dose_count", "has_baseline", "baseline_median_doses",
+				            "percentage_of_baseline", "requires_review", "source_file"
+				        }
+				    )
+				in
+				    SelectedColumns
+
+	annotation PBI_ResultType = Table
+
