@@ -20,12 +20,16 @@ Support workers log mood, communication, medication, appointments, incidents and
 
 ## How it works
 
+![Architecture](docs/images/architecture.png)
+
 1. **Land.** A weekly CSV is dropped into the `csv-files` container in ADLS Gen2.
 2. **Stage.** Data Factory copies the file into a staging table in Azure SQL and records it in `staging.loaded_files`.
 3. **Bronze.** Data Factory loads only the weeks newer than a saved watermark (`cdc.json`). It writes them as one Parquet file and copies them into `bronze.care_logs`. A `from_date` parameter reloads older weeks when needed.
 4. **Silver.** The new Parquet file starts a Fabric pipeline. The first notebook cleans the logs, checks them against the business rules and splits them into one table per subject. Rows that fail a rule go to `silver.data_exception` with the reason.
 5. **Gold.** The second notebook builds 4 dimensions and 9 fact tables from Silver.
-6. **Serve.** The Fabric pipeline copies Silver and Gold into Azure SQL and refreshes the Power BI report.
+6. **Serve.** The Fabric pipeline copies Silver and Gold into Azure SQL, where Power BI reads Gold.
+
+![Pipeline flow](docs/images/pipeline-flow.png)
 
 ![Data model](docs/images/data-model.png)
 
