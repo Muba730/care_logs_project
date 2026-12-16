@@ -9,7 +9,7 @@ table 'Wellbeing Metric'
 			    [Average Mood]
 			)
 		formatString: 0.0
-		lineageTag: 293c28c4-f746-4ae4-894a-dabd71787a77
+		lineageTag: b18a3340-5367-42ce-9dc6-9f0e17474673
 
 	/// Review days for the measure picked in the slicer.
 	measure 'Selected Review Days' =
@@ -20,7 +20,7 @@ table 'Wellbeing Metric'
 			)
 		formatString: 0
 		displayFolder: Reviews
-		lineageTag: d6a3f53e-2748-40de-aeb6-8925c1a29b6d
+		lineageTag: e79107eb-a762-4105-92cd-aca45f9f6523
 
 	/// Selected score for all residents together. Blank where the resident has no score, so charts split by resident still follow the resident slicer.
 	measure 'Home Average' =
@@ -29,13 +29,13 @@ table 'Wellbeing Metric'
 			    CALCULATE([Selected Trend Score], REMOVEFILTERS('Resident'))
 			)
 		formatString: 0.0
-		lineageTag: a8f2d344-dbd4-4e6e-aa42-df8ed89e8fe0
+		lineageTag: e5cf600f-151d-45cb-89fc-a48b4d9c4de7
 
 	/// The score, only for months with a review day. Drawn as orange markers.
 	measure 'Review Month Marker' = IF([Selected Review Days] > 0, [Selected Trend Score])
 		formatString: 0.0
 		displayFolder: Formatting
-		lineageTag: 105452c6-8b2d-4991-9553-8bb88a1e0fdb
+		lineageTag: 4ef7b214-5c0d-46e5-8b47-8d92b6f91f37
 
 	/// Colour step 1 (lowest) to 5 for the weekly grid.
 	measure 'Wellbeing Cell Step' =
@@ -52,7 +52,7 @@ table 'Wellbeing Metric'
 			    )
 		formatString: 0
 		displayFolder: Formatting
-		lineageTag: 9f97218b-8c37-461e-b303-d738d02cfc15
+		lineageTag: c9774790-66fb-4bbb-9f6c-d79bd14e34e5
 
 	/// Background of the weekly grid, light (low) to dark (high).
 	measure 'Wellbeing Cell Colour' =
@@ -65,7 +65,7 @@ table 'Wellbeing Metric'
 			    5, "#1757AC"
 			)
 		displayFolder: Formatting
-		lineageTag: 86df0c7f-cc07-42b4-b8f6-515eb8f1c59e
+		lineageTag: ef3cc905-5554-46ae-be5f-d26e1485fc48
 
 	/// Text colour of the weekly grid; orange for flagged days.
 	measure 'Wellbeing Cell Font' =
@@ -76,7 +76,7 @@ table 'Wellbeing Metric'
 			    "#10223A"
 			)
 		displayFolder: Formatting
-		lineageTag: eb1b26d0-ba7d-498c-a568-0876dd290008
+		lineageTag: aed246c8-c603-455a-970e-a4a0207f8f41
 
 	column 'Trend Metric'
 		lineageTag: a75f0292-a947-44dc-b3bd-31fc63cf9248

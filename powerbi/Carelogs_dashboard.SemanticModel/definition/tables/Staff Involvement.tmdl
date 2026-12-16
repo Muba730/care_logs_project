@@ -1,17 +1,17 @@
 /// Cleaning tasks, resident activities and appointment escorts.
 table 'Staff Involvement'
-	lineageTag: 4a951dbf-c654-47fa-962b-348b5ac362d8
+	lineageTag: f36a9566-d283-41e5-bb64-22eede3a2a73
 
 	/// Number of tasks, activities and escorts.
 	measure 'Involvement Count' = COUNTROWS('Staff Involvement')
 		formatString: 0
-		lineageTag: 2c394ced-d044-41e0-9cab-c7af358e382b
+		lineageTag: 64f15e97-9800-4c21-8df8-25805be45c37
 
 	column date_key
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 4ba311a8-f61f-435e-a3ec-d8c8c80dec3e
+		lineageTag: 5e35ed01-aa76-4755-9e31-4dcd914f2f2d
 		summarizeBy: none
 		sourceColumn: date_key
 
@@ -21,7 +21,7 @@ table 'Staff Involvement'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: e6f658c6-777b-4c06-8c2e-16007a8328dc
+		lineageTag: 26095a1c-cec3-448e-9664-2ddaea2cbee1
 		summarizeBy: none
 		sourceColumn: resident_key
 
@@ -31,7 +31,7 @@ table 'Staff Involvement'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: ea4928aa-95d6-43ef-9260-7cc51299c44d
+		lineageTag: 779ddc0d-3930-4487-8444-901e6869549b
 		summarizeBy: none
 		sourceColumn: staff_key
 
@@ -39,7 +39,7 @@ table 'Staff Involvement'
 
 	column involvement_type
 		dataType: string
-		lineageTag: 72b4cb61-21ec-483b-846f-fe8f7b5fbaaa
+		lineageTag: e2fe9953-dcb9-4e59-bd81-6aa3bb33b2d0
 		summarizeBy: none
 		sourceColumn: involvement_type
 
@@ -47,7 +47,7 @@ table 'Staff Involvement'
 
 	column involvement_detail
 		dataType: string
-		lineageTag: 46100f80-eb34-48f8-bc2b-2741a1debc58
+		lineageTag: 06ac872d-ff26-4688-9740-90b9b07c67d6
 		summarizeBy: none
 		sourceColumn: involvement_detail
 
@@ -56,7 +56,7 @@ table 'Staff Involvement'
 	column source_log_id
 		dataType: string
 		isHidden
-		lineageTag: af18d230-d7f8-44ac-aefb-5e06ec3b7900
+		lineageTag: cfacc7e7-25a3-421f-9d0e-e37c5512a13b
 		summarizeBy: none
 		sourceColumn: source_log_id
 
@@ -65,7 +65,7 @@ table 'Staff Involvement'
 	column source_file
 		dataType: string
 		isHidden
-		lineageTag: 1ad410cd-3a82-468a-a79a-34510bf9eef9
+		lineageTag: d5b0e661-434e-4c20-81f3-9777827ea23a
 		summarizeBy: none
 		sourceColumn: source_file
 

@@ -96,7 +96,7 @@ table Incidents
 	column source_log_id
 		dataType: string
 		isHidden
-		lineageTag: ebfef8ae-3124-499c-9e1c-3ff671d96ab6
+		lineageTag: 5ea66177-d8ff-4ed1-9ae6-1d19117338fd
 		summarizeBy: none
 		sourceColumn: source_log_id
 

@@ -1,22 +1,22 @@
 /// One row per staff member per shift, support workers only.
 table 'Staff Shifts'
-	lineageTag: dec2f20a-5de9-4a81-954d-f48c72679778
+	lineageTag: 8da46a1c-a796-4fc3-8458-3f0f8f0497bf
 
 	/// Number of shifts worked.
 	measure 'Shift Count' = COUNTROWS('Staff Shifts')
 		formatString: 0
-		lineageTag: d81394a2-3019-4e9a-a362-651a801284e5
+		lineageTag: dac01f33-95fa-4afb-9cb8-1347cd7b636d
 
 	/// Average number of residents a staff member logged for in a shift.
 	measure 'Average Residents per Shift' = AVERAGE('Staff Shifts'[resident_count])
 		formatString: 0.0
-		lineageTag: 1a80266b-ae30-4a42-afdf-160489a5373f
+		lineageTag: 4fb67f8a-b06f-4f17-ad19-ba3934f1221d
 
 	column date_key
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 631e63dc-86a6-45a9-a1ac-5d928486b01c
+		lineageTag: 5b5ac4d6-ff58-4e20-a9ff-69a9bf7e38ea
 		summarizeBy: none
 		sourceColumn: date_key
 
@@ -26,7 +26,7 @@ table 'Staff Shifts'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: a674d078-0ba5-4766-adc7-e037987bc615
+		lineageTag: 44f236e4-e57d-4203-95e3-cffa9628bb46
 		summarizeBy: none
 		sourceColumn: staff_key
 
@@ -34,7 +34,7 @@ table 'Staff Shifts'
 
 	column shift_type
 		dataType: string
-		lineageTag: 6eb5f5bc-7769-480b-9886-d80293e89170
+		lineageTag: 431c9ca1-b134-46f5-863a-27580d270260
 		summarizeBy: none
 		sourceColumn: shift_type
 
@@ -43,7 +43,7 @@ table 'Staff Shifts'
 	column first_log_datetime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 591c2a4b-2da1-42c0-8b17-f4d17d190c16
+		lineageTag: 57e1bc7a-b5a1-433f-96c6-5a2e0458999f
 		summarizeBy: none
 		sourceColumn: first_log_datetime
 
@@ -52,7 +52,7 @@ table 'Staff Shifts'
 	column last_log_datetime
 		dataType: dateTime
 		formatString: General Date
-		lineageTag: 0e20a3da-4ef6-405a-bdfe-f13a163f63b0
+		lineageTag: 5f0cfaad-abc6-4ef2-a6e7-aca4e6a509fc
 		summarizeBy: none
 		sourceColumn: last_log_datetime
 
@@ -61,7 +61,7 @@ table 'Staff Shifts'
 	column log_count
 		dataType: int64
 		formatString: 0
-		lineageTag: d74b9b00-1c63-4bcb-950b-a6d0c7bac793
+		lineageTag: 2b431d09-cfbb-4071-98cf-806c4e70f4fc
 		summarizeBy: sum
 		sourceColumn: log_count
 
@@ -70,7 +70,7 @@ table 'Staff Shifts'
 	column resident_count
 		dataType: int64
 		formatString: 0
-		lineageTag: 8c5c8670-7444-4725-9fb7-79af56fb2543
+		lineageTag: 1d5a89ca-6231-4135-b8bf-2fb1e6a22625
 		summarizeBy: none
 		sourceColumn: resident_count
 
@@ -79,7 +79,7 @@ table 'Staff Shifts'
 	column source_file
 		dataType: string
 		isHidden
-		lineageTag: f6b675d6-7d4c-4f2e-899c-6f1b501cd2cc
+		lineageTag: b77042b8-0456-4d0e-be22-aac33de2d79c
 		summarizeBy: none
 		sourceColumn: source_file
 

@@ -13,7 +13,7 @@ table Medication
 	/// Number of refused doses.
 	measure 'Refused Doses' = SUM('Medication'[refused_dose_count])
 		formatString: 0
-		lineageTag: d6270bc4-bdf3-4e5c-b278-c1f05d121c61
+		lineageTag: 8dc95ce0-3947-4ed3-a4ed-8e7bcb3a4a5f
 
 	/// Adherence for the week, month or year picked in the Medication Period slicer.
 	measure 'Medication Adherence Selected' =
@@ -47,7 +47,7 @@ table Medication
 			    )
 		formatString: 0
 		displayFolder: Selected period
-		lineageTag: 438fd3d4-cc45-4755-b142-aeddb56cd527
+		lineageTag: 510d06ce-ebd8-4525-a238-86134fecd0d1
 
 	/// Resident-weeks flagged for review in the period picked.
 	measure 'Medication Review Weeks Selected' =
@@ -64,12 +64,12 @@ table Medication
 			    )
 		formatString: 0
 		displayFolder: Selected period
-		lineageTag: 08fa9f64-2898-4a6b-806f-b0b209b5271f
+		lineageTag: 78549ca7-0a03-42fc-985b-053a91515f06
 
 	/// Second line of the refused-doses bar labels.
 	measure 'Taken Label' = FORMAT([Medication Adherence Selected], "0.0%") & " taken"
 		displayFolder: Formatting
-		lineageTag: 0f168a8b-74db-4124-886c-20adf2a05f76
+		lineageTag: 31ea2bb0-011f-4f03-b0b1-9635837ac6f2
 
 	/// Resident-weeks flagged for review in gold.
 	measure 'Medication Review Weeks' =
@@ -79,7 +79,7 @@ table Medication
 			)
 		formatString: 0
 		displayFolder: Reviews
-		lineageTag: 261e734a-8574-4c5f-92fa-2f2d8915e708
+		lineageTag: c4553020-a1a8-425e-80bf-b17a206c6664
 
 	column week_start_date_key
 		dataType: int64
