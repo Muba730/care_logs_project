@@ -1,11 +1,11 @@
 table 'Log Types'
-	lineageTag: c3ab98ac-3979-44e3-9f81-746badd7ad3c
+	lineageTag: bbc0a036-5152-5199-be3c-661c9702abf9
 
 	column log_type_key
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 36dac8cb-dbf3-425d-b555-dcf987908c99
+		lineageTag: 7b60ae8d-0572-5b2a-a240-e4f31a884d7e
 		summarizeBy: none
 		sourceColumn: log_type_key
 
@@ -13,7 +13,7 @@ table 'Log Types'
 
 	column category
 		dataType: string
-		lineageTag: 7c8f3791-2307-4a1f-a5e1-ef09fe4409eb
+		lineageTag: 323eeea6-d627-5317-ab0c-9e47f0b1a6dc
 		summarizeBy: none
 		sourceColumn: category
 
@@ -21,7 +21,7 @@ table 'Log Types'
 
 	column item
 		dataType: string
-		lineageTag: c3208ce4-7cab-44f4-93ff-7550d8e0c6eb
+		lineageTag: 161afaa1-7e70-59c0-a3a8-a32afa6c1a4a
 		summarizeBy: none
 		sourceColumn: item
 
@@ -29,7 +29,7 @@ table 'Log Types'
 
 	column log_type_name
 		dataType: string
-		lineageTag: 0e45b968-88ab-483f-8a3e-bc49354b4b5f
+		lineageTag: a11482c0-cb7a-5684-88f6-982276090dfd
 		summarizeBy: none
 		sourceColumn: log_type_name
 

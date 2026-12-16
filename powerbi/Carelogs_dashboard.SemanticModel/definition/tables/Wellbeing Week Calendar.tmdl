@@ -5,7 +5,7 @@ table 'Wellbeing Week Calendar'
 	/// Title for the weekly wellbeing grid.
 	measure 'Selected Week Title' = "Week of " & SELECTEDVALUE('Wellbeing Week Calendar'[Week Label])
 		displayFolder: Titles
-		lineageTag: 78cb8e3f-0d7e-422c-90e4-23c9cf21507f
+		lineageTag: 453e3580-ff34-5c92-be20-3f080f13aad0
 
 	/// Mood or communication score for one day of the weekly grid.
 	measure 'Selected Weekly Metric' =
@@ -16,7 +16,7 @@ table 'Wellbeing Week Calendar'
 			        CALCULATE([Selected Trend Score], REMOVEFILTERS('Date'), 'Date'[full_date] = SelectedDay)
 			    )
 		formatString: 0.0
-		lineageTag: b8acd0bc-4ad2-4cf3-abeb-867334eab565
+		lineageTag: b920a99f-eb6d-5222-b282-6459bbe1df38
 
 	/// TRUE when gold flagged that resident-day for review.
 	measure 'Selected Day Flagged' =
@@ -26,7 +26,7 @@ table 'Wellbeing Week Calendar'
 			        NOT ISBLANK(SelectedDay),
 			        CALCULATE([Selected Review Days], REMOVEFILTERS('Date'), 'Date'[full_date] = SelectedDay) > 0
 			    )
-		lineageTag: f0655562-f53c-4dcd-852e-2b4502c52a45
+		lineageTag: dcf1db5b-fcb5-5f9a-a4e1-9f6702e8bf79
 
 	/// Cell text for the weekly grid; a dot marks a flagged day.
 	measure 'Selected Weekly Label' =
@@ -34,7 +34,7 @@ table 'Wellbeing Week Calendar'
 			RETURN
 			    IF(NOT ISBLANK(Score), IF([Selected Day Flagged], "● ", "") & FORMAT(Score, "0.0"))
 		displayFolder: Formatting
-		lineageTag: ae21e5ce-64fc-432e-be0a-5261f3ce9b9a
+		lineageTag: ee05208d-d987-5db7-b3f6-cd0c63e3080b
 
 	column 'Week Start'
 		formatString: Long Date
@@ -125,5 +125,5 @@ table 'Wellbeing Week Calendar'
 				            )
 				    )
 
-	annotation PBI_Id = 037df112030747b7ba624be9217a3adb
+	annotation PBI_Id = bf654cbb7d895301aad941c10dc26001
 

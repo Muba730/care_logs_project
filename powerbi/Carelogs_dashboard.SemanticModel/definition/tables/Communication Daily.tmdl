@@ -21,7 +21,7 @@ table 'Communication Daily'
 			)
 		formatString: 0
 		displayFolder: Reviews
-		lineageTag: e700121c-c6bc-4f4d-a5d1-b0c9e3b102bf
+		lineageTag: 934d423c-164d-5f3d-bf63-f469ebc7cafc
 
 	column date_key
 		dataType: int64

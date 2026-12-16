@@ -81,5 +81,5 @@ table 'Medication Period'
 				RETURN
 				    UNION(WeekPeriods, MonthPeriods, YearPeriods)
 
-	annotation PBI_Id = e0a329a5630b4fe28c62b19e75634ac0
+	annotation PBI_Id = 580afa7dc1d95513a25ab16368f696c0
 

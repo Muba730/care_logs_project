@@ -55,7 +55,7 @@ table 'Important Logs'
 	column source_log_id
 		dataType: string
 		isHidden
-		lineageTag: 7cb7b586-c259-4e53-a3e9-c4a828987d63
+		lineageTag: 99928924-6df9-5164-9fed-1f051a332f12
 		summarizeBy: none
 		sourceColumn: source_log_id
 
@@ -133,7 +133,7 @@ table 'Important Logs'
 		annotation SummarizationSetBy = User
 
 	column 'Log Summary' = 'Important Logs'[title] & UNICHAR(10) & COALESCE('Important Logs'[description_clean], "")
-		lineageTag: 9b21072c-9c2c-4a9f-adec-7af76a5923e6
+		lineageTag: c880a680-ee79-51ab-8e29-948790845416
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User

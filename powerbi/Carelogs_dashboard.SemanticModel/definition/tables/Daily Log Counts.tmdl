@@ -1,17 +1,17 @@
 /// Number of logs per day, resident, staff member, log type and shift.
 table 'Daily Log Counts'
-	lineageTag: f867e44d-2999-4277-8b4b-9bbeaaafe1cc
+	lineageTag: 5e237c32-7501-5354-9264-6f8e769062cb
 
 	/// Number of care logs.
 	measure 'Log Count' = SUM('Daily Log Counts'[log_count])
 		formatString: #,0
-		lineageTag: 2c34469b-49c7-4a3c-bbc1-6bb912b14afc
+		lineageTag: 1c01f3df-49b7-5b5a-acae-ba13d8cd3a7f
 
 	column date_key
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 596e48ed-94cb-489d-95b9-32f61ef7ef6a
+		lineageTag: dd39e589-82bd-5fe2-8143-941ac82ef476
 		summarizeBy: none
 		sourceColumn: date_key
 
@@ -21,7 +21,7 @@ table 'Daily Log Counts'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 93e604f8-dc2e-4581-8c17-a9ed7637e013
+		lineageTag: 4ece3a90-eec8-596f-9cf4-ee08e5fb353b
 		summarizeBy: none
 		sourceColumn: resident_key
 
@@ -31,7 +31,7 @@ table 'Daily Log Counts'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 2c7dc0f9-5d69-4575-bab6-80b6ce5c233c
+		lineageTag: dff5076b-541b-5b04-af08-c95ca994e287
 		summarizeBy: none
 		sourceColumn: staff_key
 
@@ -41,7 +41,7 @@ table 'Daily Log Counts'
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: fee830fb-718e-4bd8-afe1-d46221d06886
+		lineageTag: a5f670df-b911-5e36-9dc1-aba33c40c817
 		summarizeBy: none
 		sourceColumn: log_type_key
 
@@ -49,7 +49,7 @@ table 'Daily Log Counts'
 
 	column shift_type
 		dataType: string
-		lineageTag: e8bcc448-5e7f-4e1e-b73a-ac11ba1d4257
+		lineageTag: a1bbba36-41aa-51c7-bfb0-8748e530ce01
 		summarizeBy: none
 		sourceColumn: shift_type
 
@@ -58,7 +58,7 @@ table 'Daily Log Counts'
 	column log_count
 		dataType: int64
 		formatString: 0
-		lineageTag: 3ef6cc8d-e291-4d91-8a95-d2b69d20a90d
+		lineageTag: 0b013e72-0e33-5068-8578-a766052c523b
 		summarizeBy: sum
 		sourceColumn: log_count
 
@@ -67,7 +67,7 @@ table 'Daily Log Counts'
 	column bookmarked_log_count
 		dataType: int64
 		formatString: 0
-		lineageTag: 6b0101a9-829d-4dcd-8c5f-be3ea5bfb623
+		lineageTag: 47fca9cb-4553-5f65-b6bc-dedfc331ddaa
 		summarizeBy: sum
 		sourceColumn: bookmarked_log_count
 
@@ -76,7 +76,7 @@ table 'Daily Log Counts'
 	column source_file
 		dataType: string
 		isHidden
-		lineageTag: 0abea7e6-6cde-4ea9-8a5e-409f6632c157
+		lineageTag: 7d78f0a7-abb4-5fb1-8ebf-50787d551f99
 		summarizeBy: none
 		sourceColumn: source_file
 

@@ -170,7 +170,7 @@
             "y": 50
           },
           "nodeIndex": "Log Types",
-          "nodeLineageTag": "c3ab98ac-3979-44e3-9f81-746badd7ad3c",
+          "nodeLineageTag": "bbc0a036-5152-5199-be3c-661c9702abf9",
           "size": {
             "height": 300,
             "width": 234
@@ -183,7 +183,7 @@
             "y": 380
           },
           "nodeIndex": "Daily Log Counts",
-          "nodeLineageTag": "f867e44d-2999-4277-8b4b-9bbeaaafe1cc",
+          "nodeLineageTag": "5e237c32-7501-5354-9264-6f8e769062cb",
           "size": {
             "height": 300,
             "width": 234
@@ -196,7 +196,7 @@
             "y": 710
           },
           "nodeIndex": "Staff Shifts",
-          "nodeLineageTag": "8da46a1c-a796-4fc3-8458-3f0f8f0497bf",
+          "nodeLineageTag": "dfeebcc5-023c-501b-afd9-17228f97dad7",
           "size": {
             "height": 300,
             "width": 234
@@ -209,7 +209,7 @@
             "y": 1040
           },
           "nodeIndex": "Staff Involvement",
-          "nodeLineageTag": "f36a9566-d283-41e5-bb64-22eede3a2a73",
+          "nodeLineageTag": "29600e10-5f8b-5204-91e2-f9572b20c3c1",
           "size": {
             "height": 300,
             "width": 234

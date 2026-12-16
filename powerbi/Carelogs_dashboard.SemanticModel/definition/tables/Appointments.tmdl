@@ -114,7 +114,7 @@ table Appointments
 
 	column has_conflict
 		dataType: boolean
-		lineageTag: 73ff58f5-e7da-43c2-83f4-ac2569002365
+		lineageTag: 9632255a-3f93-5ae3-be71-932e27e695b2
 		summarizeBy: none
 		sourceColumn: has_conflict
 
@@ -123,7 +123,7 @@ table Appointments
 	column source_log_id
 		dataType: string
 		isHidden
-		lineageTag: e14511c3-eec2-4659-acc8-5ba03a6e501e
+		lineageTag: 36853f2d-789d-51d6-91bc-4c973f3f31c6
 		summarizeBy: none
 		sourceColumn: source_log_id
 
@@ -163,7 +163,7 @@ table Appointments
 		annotation SummarizationSetBy = User
 
 	column 'Conflict Note' = IF('Appointments'[has_conflict], "Overlaps another staff-supported booking", "")
-		lineageTag: cb1de34d-fe2b-41bd-9bf7-84a37307b08d
+		lineageTag: 48f4383d-5d82-5fcd-89a9-ed526b7e88b3
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
